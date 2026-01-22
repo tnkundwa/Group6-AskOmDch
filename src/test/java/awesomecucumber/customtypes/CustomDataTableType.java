@@ -2,6 +2,7 @@ package awesomecucumber.customtypes;
 
 import awesomecucumber.domainobjects.BillingDetails;
 import awesomecucumber.domainobjects.Customer;
+import awesomecucumber.domainobjects.Product;
 import io.cucumber.java.DataTableType;
 
 import java.util.Map;
@@ -21,5 +22,10 @@ public class CustomDataTableType {
     @DataTableType
     public Customer customer(Map<String, String> entry) {
         return new Customer(entry.get("Username"), entry.getOrDefault("email", null), entry.get("password"));
+    }
+
+    @DataTableType
+    public Product product(Map<String, String> entry) {
+    return new Product(entry.get("product"));
     }
 }
