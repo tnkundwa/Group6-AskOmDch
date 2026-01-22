@@ -1,5 +1,6 @@
 Feature: Place an order
 
+  @end-to-end
   Scenario: using default payment option
     Given I'm a guest customer
     And my billing details are

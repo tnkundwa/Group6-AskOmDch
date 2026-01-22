@@ -3,6 +3,7 @@ Feature: Add Product to Cart
   I want to be able to add any product of my choice to the cart
   So that I can purchase it.
 
+  @end-to-end
   Scenario Outline:Add one Quantity to the Cart
     Given I'm on the "<pageName>" Page
     When I add a "<product_name>" to the cart

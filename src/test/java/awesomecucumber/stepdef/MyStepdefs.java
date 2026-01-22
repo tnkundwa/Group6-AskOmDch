@@ -24,8 +24,8 @@ public class MyStepdefs {
         storePage = PageFactoryManager.getStorePage(context.driver);
     }
 
-    @Given("the user has at least one product in the cart")
-    public void theUserHasAtLeastOneProductInTheCart() {
+    @Given("the customer has at least one product in the cart")
+    public void theCustomerHasAtLeastOneProductInTheCart() {
         storePage.load(EndPoint.STORE.url);
         storePage.addToCart("Basic Blue Jeans");
         driver.navigate().back();
@@ -39,8 +39,8 @@ public class MyStepdefs {
         cartPage.load(MyConstants.CART);
     }
 
-    @When("the user deletes one of the products from the cart")
-    public void theUserDeletesOneOfTheProductsFromTheCart() {
+    @When("the customer deletes one of the products from the cart")
+    public void theCustomerDeletesOneOfTheProductsFromTheCart() {
         cartPage.deleteProduct("Dark Brown Jeans");
     }
 
