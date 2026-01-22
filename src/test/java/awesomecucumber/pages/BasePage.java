@@ -21,9 +21,12 @@ public class BasePage {
     public void load(String endPoint) {
         driver.get(ConfigLoader.getInstance().getBaseUrl() + endPoint);
     }
-    
+
     public void loadCategory(String categorySlug) {
         load(EndPoint.PRODUCT_CATEGORY.url + "/" + categorySlug);
     }
 
+    public void loadProduct(String productSlug) {
+        load(EndPoint.PRODUCT_DETAILS.url + "/" + productSlug);
+    }
 }

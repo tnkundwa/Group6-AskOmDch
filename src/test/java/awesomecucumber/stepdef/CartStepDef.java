@@ -25,4 +25,5 @@ public class CartStepDef {
     public void iMOnTheCheckoutPage() {
         cartPage.goToCheckoutPage();
     }
+
 }

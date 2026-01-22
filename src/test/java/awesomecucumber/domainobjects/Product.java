@@ -14,4 +14,8 @@ public class Product {
     public void setName(String name) {
         this.name = name;
     }
+
+    public String endPointName() {
+        return getName().toLowerCase().replaceAll(" ", "-");
+    }
 }
