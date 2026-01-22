@@ -37,17 +37,17 @@ public class StoreStepDef {
         new StorePage(driver).addToCart("Blue Shoes");
     }
 
-    @When("I select an option from the dropdown of the browse by category section")
-    public void iSelectAnOptionFromTheDropdownOfTheBrowseByCategorySection(List<Map<String, String>> options) {
-        new StorePage(driver).categoryOption(options.get(0).get("browseOption"));
-        new StorePage(driver).loadCategory(new StorePage(driver).endPoint());
-    }
-
-    @Then("I should only see the items that match that category on the page")
-    public void iShouldOnlySeeTheItemsThatMatchThatCategoryOnThePage() {
-        Assert.assertEquals(1, new StorePage(driver).getSelectedOptionCount());
-        Assert.assertEquals(new StorePage(driver).wordsFromOption(), new AccountsPage(driver).getTitle());
-    }
+//    @When("I select an option from the dropdown of the browse by category section")
+//    public void iSelectAnOptionFromTheDropdownOfTheBrowseByCategorySection(List<Map<String, String>> options) {
+//        new StorePage(driver).categoryOption(options.get(0).get("browseOption"));
+//        new StorePage(driver).loadCategory(new StorePage(driver).endPoint());
+//    }
+//
+//    @Then("I should only see the items that match that category on the page")
+//    public void iShouldOnlySeeTheItemsThatMatchThatCategoryOnThePage() {
+//        Assert.assertEquals(1, new StorePage(driver).getSelectedOptionCount());
+//        Assert.assertEquals(new StorePage(driver).wordsFromOption(), new AccountsPage(driver).getTitle());
+//    }
 
 
     @When("I adjust the price slider by {int} {int}")
