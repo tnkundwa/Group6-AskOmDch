@@ -9,7 +9,7 @@ import static io.cucumber.junit.CucumberOptions.SnippetType.CAMELCASE;
 
 @RunWith(Cucumber.class)
 @CucumberOptions(
-        features = "src/test/resources/features/UndoRemoveProduct.feature",
+        features = "src/test/resources/features",
         glue = {"awesomecucumber.stepdef",
                 "awesomecucumber.hooks",
                 "awesomecucumber.customtypes",

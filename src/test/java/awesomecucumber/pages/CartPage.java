@@ -54,6 +54,7 @@ public class CartPage extends BasePage {
     public void deleteProduct(String productName) {
         int productPosition = allProductNames().indexOf(productName);
         removeBtn.get(productPosition).click();
+        wait.until(ExpectedConditions.visibilityOf(confirmRemoveText));
     }
 
     public List<WebElement> allProductQuantity() {
