@@ -4,7 +4,6 @@ import awesomecucumber.context.TestContext;
 import awesomecucumber.factory.DriverFactory;
 import io.cucumber.java.After;
 import io.cucumber.java.Before;
-import io.cucumber.java.Scenario;
 import org.openqa.selenium.WebDriver;
 
 
@@ -17,13 +16,13 @@ public class MyHooks {
     }
 
     @Before
-    public void setUp(Scenario scenario) {
+    public void setUp() {
         driver = DriverFactory.initializeDriver("chrome");
         context.driver = driver;
     }
 
     @After
-    public void tearDown(Scenario scenario) {
+    public void tearDown() {
         driver.quit();
     }
 }

@@ -7,6 +7,8 @@ public class PageFactoryManager {
     private static CartPage cartPage;
     private static CheckoutPage checkoutPage;
     private static AccountsPage accountsPage;
+    private static MensPage mensPage;
+    private static WomensPage womenPage;
 
     public static StorePage getStorePage(WebDriver driver) {
         return storePage == null ? new StorePage(driver) : storePage;
@@ -22,5 +24,13 @@ public class PageFactoryManager {
 
     public static AccountsPage getAccountsPage(WebDriver driver) {
         return accountsPage == null ? new AccountsPage(driver) : accountsPage;
+    }
+
+    public static MensPage getMensPage(WebDriver driver) {
+        return mensPage == null ? new MensPage(driver) : mensPage;
+    }
+
+    public static WomensPage getWomenPage(WebDriver driver) {
+        return womenPage == null ? new WomensPage(driver) : womenPage;
     }
 }

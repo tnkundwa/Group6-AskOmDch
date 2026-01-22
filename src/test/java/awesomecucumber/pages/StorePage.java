@@ -43,6 +43,8 @@ public class StorePage extends BasePage {
 
     public void addToCart(String productName) {
         wait.until(ExpectedConditions.elementToBeClickable(By.xpath("//a[@aria-label='Add “" + productName + "” to your cart']"))).click();
+//        wait.until(ExpectedConditions.elementToBeClickable(By.xpath("//a[contains(@aria-label,'" + productName.replace("\"", "") + "')]"))).click();
+//        wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath("//a[@aria-label='Add “" + productName + "” to your cart']"))).click();
         wait.until(ExpectedConditions.elementToBeClickable(viewCartLink)).click();
     }
 
