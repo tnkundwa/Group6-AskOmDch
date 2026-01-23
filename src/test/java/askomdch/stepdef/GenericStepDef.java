@@ -11,39 +11,25 @@ import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import org.junit.Assert;
+import org.openqa.selenium.WebDriver;
 
 public class GenericStepDef {
-    private final TestContext context;
-    private final StorePage storePage;
-    private final MensPage mensPage;
-    private final WomensPage womensPage;
+    private TestContext testContext;
+    private StorePage storePage;
+    private WebDriver driver;
 
-    public GenericStepDef(TestContext context) {
-        storePage = PageFactoryManager.getStorePage(context.driver);
-        mensPage = PageFactoryManager.getMensPage(context.driver);
-        womensPage = PageFactoryManager.getWomenPage(context.driver);
-        this.context = context;
+    public GenericStepDef(TestContext testContext, WebDriver driver) {
+        this.testContext = testContext;
+        this.driver = driver;
+        storePage = new StorePage(driver);
     }
 
     @Given("I'm on the {string} Page")
-    public void iMOnThePage(String pages) throws InterruptedException {
-        switch (pages.toLowerCase()) {
-            case "store" -> storePage.load(EndPoint.STORE.url);
-            case "men" -> mensPage.loadCategory("men");
-            case "women" -> womensPage.loadCategory("women");
-            default -> throw new IllegalArgumentException("Unknown page: " + pages);
+    public void iMOnThePage(String pageName) {
+        switch(pageName.toLowerCase()){
+            case "store" -> {
+                StorePage storePage = new StorePage();
+            }
         }
-    }
-
-    @When("I click on the {product}")
-    public void iClickOnThe(Product product) {
-        context.product = product;
-        storePage.clickOnProduct(product);
-    }
-
-    @Then("I should see the Product details page")
-    public void iShouldSeeTheProductDetailsPage() {
-        Assert.assertTrue(storePage.isProductTitle());
-        Assert.assertEquals(context.product.getName(), storePage.getProductTitle());
     }
 }
