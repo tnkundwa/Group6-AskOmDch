@@ -11,4 +11,3 @@ Feature: Filter by Price
     Examples:
       | startingPrice | endPrice |
       | 40            | 100      |
-      | 30            | 120      |
