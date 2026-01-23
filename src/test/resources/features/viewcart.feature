@@ -12,7 +12,7 @@ Feature: View Cart
       | Blue Tshirt      |
 
   Scenario: Customer views the cart by clicking the cart icon
-    When I click on the cart icon
+    When I click to the cart icon
     Then I should be redirected to the cart page
 
   Scenario: Customer hovers over the cart icon to view mini cart

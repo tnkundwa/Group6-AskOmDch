@@ -35,7 +35,7 @@ public class ViewCartStepDef {
     }
 
 
-    @When("I click on the cart icon")
+    @When("I click to the cart icon")
     public void i_click_on_the_cart_icon() {
         cartPage.clickOnCartIcon();
     }

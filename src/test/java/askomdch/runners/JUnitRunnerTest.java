@@ -9,7 +9,7 @@ import static io.cucumber.junit.CucumberOptions.SnippetType.CAMELCASE;
 
 @RunWith(Cucumber.class)
 @CucumberOptions(
-        features = "src/test/resources/features/AddToCart.feature",
+        features = "src/test/resources/features/Search.feature",
         glue = {"askomdch.stepdef",
                 "askomdch.hooks",
                 "askomdch.customtypes",

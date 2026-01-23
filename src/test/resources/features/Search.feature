@@ -6,8 +6,8 @@ Feature: Search for Products
 
   Scenario Outline: Search for a Product that are in Store
     Given I'm on the Store Page
-    When I enter <productName> in the search field
-    And I click on the search button
+    When I enter <productName> in search field
+    And I click on search button
     Then I should see only  <productName> on the storePage
 
     Examples:
@@ -18,8 +18,8 @@ Feature: Search for Products
   @invalidProducts
   Scenario Outline: Search for a Product that are not in Store
     Given I'm on the Store Page
-    When I enter <productName> in the search field
-    And I click on the search button
+    When I enter <productName> in search field
+    And I click on search button
     Then I should see only  <productName> on the storePage
 
     Examples:

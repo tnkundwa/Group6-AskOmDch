@@ -110,15 +110,15 @@ public class StorePage extends BasePage {
     // category
 
     public void selectCategory(String category) {
-        wait.until(ExpectedConditions.elementToBeClickable(By.id(String.valueOf(productCatDropDown)))).click();
-        Select select = new Select(driver.findElement(By.id(String.valueOf(productCatDropDown))));
+        wait.until(ExpectedConditions.elementToBeClickable(By.id("product_cat"))).click();
+        Select select = new Select(driver.findElement(By.id("product_cat")));
         select.selectByVisibleText(category);
-        System.out.println("Category selected is " + driver.findElement(By.cssSelector(String.valueOf(productsHeader))).getText());
+        System.out.println("Category selected is " + driver.findElement(By.cssSelector(".woocommerce-products-header h1")).getText());
 
     }
 
     public void verifyCategory(String product) {
-        String actualProduct = driver.findElement(By.cssSelector(String.valueOf(productsHeader))).getText().replace("'", "’");
+        String actualProduct = driver.findElement(By.cssSelector(".woocommerce-products-header h1")).getText().replace("'", "’");
         System.out.println(actualProduct);
         System.out.println(product);
         assertTrue(product.contains(actualProduct));

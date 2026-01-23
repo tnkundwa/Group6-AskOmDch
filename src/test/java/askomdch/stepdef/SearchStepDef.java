@@ -13,12 +13,12 @@ public class SearchStepDef {
     public SearchStepDef(TestContext context) {
         storepage = PageFactoryManager.getStorePage(context.driver);
     }
-    @And("I click on the search button")
+    @And("I click on search button")
     public void clicksSearchButton() {
          storepage.clickSearch();
     }
 
-    @When("I enter {searchProduct} in the search field")
+    @When("I enter {searchProduct} in search field")
     public void interInSearchField(SearchProduct searchProduct) {
         storepage.enterProduct(searchProduct.getProductName());
     }
