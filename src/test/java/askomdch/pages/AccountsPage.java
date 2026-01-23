@@ -61,12 +61,10 @@ public class AccountsPage extends BasePage {
 
     //Login
     public void enterLoginUserName(String userName) {
-        wait.until(ExpectedConditions.elementToBeClickable(loginUserNameFld));
         loginUserNameFld.sendKeys(userName);
     }
 
     public void enterLoginPassword(String password) {
-        wait.until(ExpectedConditions.elementToBeClickable(loginPasswordFld));
         loginPasswordFld.sendKeys(password);
     }
 
