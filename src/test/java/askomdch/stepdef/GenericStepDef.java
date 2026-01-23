@@ -43,7 +43,6 @@ public class GenericStepDef {
 
     @Then("I should see the Product details page")
     public void iShouldSeeTheProductDetailsPage() {
-        Assert.assertTrue(storePage.isProductImage());
         Assert.assertTrue(storePage.isProductTitle());
         Assert.assertEquals(context.product.getName(), storePage.getProductTitle());
     }

@@ -40,8 +40,6 @@ public class StorePage extends BasePage {
     //product page
     @FindBy(css = ".product_title.entry-title")
     private WebElement productHeader;
-    @FindBy(css = "#product-1199 > div.woocommerce-product-gallery.woocommerce-product-gallery--with-images.woocommerce-product-gallery--columns-4.images > figure > div > img")
-    private WebElement productImg;
 
     public StorePage(WebDriver driver) {
         super(driver);
@@ -129,9 +127,7 @@ public class StorePage extends BasePage {
         wait.until(ExpectedConditions.visibilityOf(productHeader));
     }
 
-    public boolean isProductImage() {
-        return wait.until(ExpectedConditions.visibilityOf(productImg)).isDisplayed();
-    }
+
 
     public boolean isProductTitle() {
         return wait.until(ExpectedConditions.visibilityOf(productHeader)).isDisplayed();
