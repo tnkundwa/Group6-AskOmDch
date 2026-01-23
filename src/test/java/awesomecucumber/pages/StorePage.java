@@ -1,5 +1,6 @@
 package awesomecucumber.pages;
 
+import awesomecucumber.domainobjects.Product;
 import org.openqa.selenium.By;
 import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebDriver;
@@ -36,6 +37,11 @@ public class StorePage extends BasePage {
     @FindBy(css = ".woocommerce-products-header h1")
     private WebElement productsHeader;
 
+    //product page
+    @FindBy(css = ".product_title.entry-title")
+    private WebElement productHeader;
+    @FindBy(css = "#product-1199 > div.woocommerce-product-gallery.woocommerce-product-gallery--with-images.woocommerce-product-gallery--columns-4.images > figure > div > img")
+    private WebElement productImg;
 
     public StorePage(WebDriver driver) {
         super(driver);
@@ -43,34 +49,8 @@ public class StorePage extends BasePage {
 
     public void addToCart(String productName) {
         wait.until(ExpectedConditions.elementToBeClickable(By.xpath("//a[@aria-label='Add “" + productName + "” to your cart']"))).click();
-//        wait.until(ExpectedConditions.elementToBeClickable(By.xpath("//a[contains(@aria-label,'" + productName.replace("\"", "") + "')]"))).click();
-//        wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath("//a[@aria-label='Add “" + productName + "” to your cart']"))).click();
         wait.until(ExpectedConditions.elementToBeClickable(viewCartLink)).click();
     }
-
-//    public Select productCatSelect() {
-//        return new Select(productCatDropDown);
-//    }
-//
-//    public void categoryOption(String value) {
-//        productCatSelect().selectByValue(value);
-//    }
-//
-//    public List<String> getSelectedOption() {
-//        return productCatSelect().getAllSelectedOptions().stream().map(e -> e.getText().replace('\u00A0', ' ').trim()).collect(Collectors.toList());
-//    }
-//
-//    public int getSelectedOptionCount() {
-//        return productCatSelect().getAllSelectedOptions().size();
-//    }
-//
-//    public String endPoint() {
-//        return getSelectedOption().get(0).toLowerCase().replaceAll(" ", "-").replaceAll("[^a-z-]", "");
-//    }
-//
-//    public String wordsFromOption() {
-//        return getSelectedOption().get(0).replaceAll("[^a-zA-Z']", "");
-//    }
 
     //filter
     public WebElement getLeftSlider() {
@@ -96,12 +76,6 @@ public class StorePage extends BasePage {
         while (slideLeft != getPriceTo()) {
             getRightSlider().sendKeys(Keys.ARROW_LEFT);
         }
-//        for (int i = 0; i < slideRight; i++) {
-//            getLeftSlider().sendKeys(Keys.ARROW_RIGHT);
-//        }
-//        for (int i = 0; i < slideLeft; i++) {
-//            getRightSlider().sendKeys(Keys.ARROW_LEFT);
-//        }
         filterButton.click();
     }
 
@@ -148,6 +122,23 @@ public class StorePage extends BasePage {
         System.out.println(actualProduct);
         System.out.println(product);
         assertTrue(product.contains(actualProduct));
+    }
+
+    public void clickOnProduct(Product product) {
+        driver.findElement(By.xpath(".//h2[text() = '" + product.getName() + "']")).click();
+        wait.until(ExpectedConditions.visibilityOf(productHeader));
+    }
+
+    public boolean isProductImage() {
+        return wait.until(ExpectedConditions.visibilityOf(productImg)).isDisplayed();
+    }
+
+    public boolean isProductTitle() {
+        return wait.until(ExpectedConditions.visibilityOf(productHeader)).isDisplayed();
+    }
+
+    public String getProductTitle() {
+        return productHeader.getText();
     }
 
 }
