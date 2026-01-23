@@ -13,12 +13,12 @@ import io.cucumber.java.en.When;
 import org.junit.Assert;
 import org.openqa.selenium.WebDriver;
 
-public class MyStepdefs {
+public class RemoveFromCartStepDef {
     private final WebDriver driver;
     private final CartPage cartPage;
     private final StorePage storePage;
 
-    public MyStepdefs(TestContext context) {
+    public RemoveFromCartStepDef(TestContext context) {
         driver = context.driver;
         cartPage = PageFactoryManager.getCartPage(context.driver);
         storePage = PageFactoryManager.getStorePage(context.driver);

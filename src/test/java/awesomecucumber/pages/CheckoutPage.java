@@ -32,6 +32,13 @@ public class CheckoutPage extends BasePage {
     @FindBy(css = ".woocommerce-notice")
     private WebElement noticeTxt;
 
+    //logging in as a returning customer
+    @FindBy(className = "showlogin")
+    private WebElement logIn;
+    @FindBy(css = ".woocommerce-form.login")
+    private WebElement loginForm;
+
+
     public CheckoutPage(WebDriver driver) {
         super(driver);
     }
@@ -104,5 +111,9 @@ public class CheckoutPage extends BasePage {
 
     public String getNotice() {
         return Objects.requireNonNull(wait.until(ExpectedConditions.visibilityOf(noticeTxt))).getText();
+    }
+
+    public void loginAsCustomer() {
+        logIn.click();
     }
 }

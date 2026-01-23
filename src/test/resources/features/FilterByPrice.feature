@@ -5,10 +5,10 @@ Feature: Filter by Price
 
   Scenario Outline: Filtering products by price
     Given I'm on the Store Page
-    When I adjust the price slider by <slideRight> <slideLeft>
+    When I adjust the price slider by <startingPrice> <endPrice>
     Then only the products within the price range are displayed
 
     Examples:
-      | slideRight | slideLeft |
-      | 3          | 4         |
-      | 2          | 5         |
+      | startingPrice | endPrice |
+      | 40            | 100      |
+      | 30            | 120      |

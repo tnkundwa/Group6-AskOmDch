@@ -26,4 +26,5 @@ public class CustomerStepDef {
     public void iMAGuestCustomer() {
         new StorePage(driver).load(EndPoint.STORE.url);
     }
+
 }

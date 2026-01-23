@@ -90,12 +90,18 @@ public class StorePage extends BasePage {
     }
 
     public void adjustSliders(int slideRight, int slideLeft) {
-        for (int i = 0; i < slideRight; i++) {
+        while (slideRight != getPriceFrom()) {
             getLeftSlider().sendKeys(Keys.ARROW_RIGHT);
         }
-        for (int i = 0; i < slideLeft; i++) {
+        while (slideLeft != getPriceTo()) {
             getRightSlider().sendKeys(Keys.ARROW_LEFT);
         }
+//        for (int i = 0; i < slideRight; i++) {
+//            getLeftSlider().sendKeys(Keys.ARROW_RIGHT);
+//        }
+//        for (int i = 0; i < slideLeft; i++) {
+//            getRightSlider().sendKeys(Keys.ARROW_LEFT);
+//        }
         filterButton.click();
     }
 
@@ -105,23 +111,23 @@ public class StorePage extends BasePage {
     }
 
     // search box
-    public void enterProduct(String searchField){
+    public void enterProduct(String searchField) {
         driver.findElement(By.id("woocommerce-product-search-field-0")).sendKeys(searchField);
     }
 
-    public void clickSearch(){
+    public void clickSearch() {
         driver.findElement(By.cssSelector("button[type='submit']")).click();
     }
 
-    public void searchResult(String searchField){
+    public void searchResult(String searchField) {
         String productNotFound = driver.findElement(By.cssSelector("#main > div > p")).getText();
         String result = driver.findElement(By.cssSelector(".woocommerce-products-header h1")).getText();
         System.out.println(result);
         assertTrue(result.contains(searchField));
 
-        if(productNotFound.isEmpty()){
+        if (productNotFound.isEmpty()) {
             System.out.println(result);
-        }else{
+        } else {
             System.out.println(productNotFound);
         }
     }
@@ -129,7 +135,7 @@ public class StorePage extends BasePage {
 
     // category
 
-    public void selectCategory(String category){
+    public void selectCategory(String category) {
         wait.until(ExpectedConditions.elementToBeClickable(By.id(String.valueOf(productCatDropDown)))).click();
         Select select = new Select(driver.findElement(By.id(String.valueOf(productCatDropDown))));
         select.selectByVisibleText(category);
@@ -137,7 +143,7 @@ public class StorePage extends BasePage {
 
     }
 
-    public void verifyCategory(String product){
+    public void verifyCategory(String product) {
         String actualProduct = driver.findElement(By.cssSelector(String.valueOf(productsHeader))).getText().replace("'", "’");
         System.out.println(actualProduct);
         System.out.println(product);

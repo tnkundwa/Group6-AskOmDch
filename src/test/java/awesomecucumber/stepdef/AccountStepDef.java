@@ -4,6 +4,7 @@ import awesomecucumber.constants.EndPoint;
 import awesomecucumber.context.TestContext;
 import awesomecucumber.domainobjects.Customer;
 import awesomecucumber.pages.AccountsPage;
+import awesomecucumber.pages.CheckoutPage;
 import awesomecucumber.pages.PageFactoryManager;
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.Given;
@@ -14,9 +15,11 @@ import org.junit.Assert;
 public class AccountStepDef {
     private final AccountsPage accountsPage;
     private final TestContext context;
+    private final CheckoutPage checkoutPage;
 
     public AccountStepDef(TestContext context) {
         accountsPage = PageFactoryManager.getAccountsPage(context.driver);
+        checkoutPage = PageFactoryManager.getCheckoutPage(context.driver);
         this.context = context;
     }
 
@@ -76,6 +79,11 @@ public class AccountStepDef {
     @Then("the login should fail and I should receive a invalid password error message")
     public void theLoginShouldFailAndIShouldReceiveAInvalidPasswordErrorMessage() {
         Assert.assertTrue(accountsPage.getErrorMsg().trim().contains("The password you entered for the username " + context.customer.getUsername() + " is incorrect."));
+    }
+
+    @And("I then I choose to login as a return customer")
+    public void iThenIChooseToLoginAsAReturnCustomer() {
+        checkoutPage.loginAsCustomer();
     }
 
 }

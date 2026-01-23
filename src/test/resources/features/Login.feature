@@ -1,10 +1,11 @@
 Feature: Login
 
+  @dorine
   Scenario: Login using valid information
     Given I'm at the Accounts Page
     When I use login in with valid credentials
-      | Username  | password  |
-      | t_nkundwa | t_nkundwa |
+      | Username   | password |
+      | dorine_108 | 123      |
     Then I should be taken to the accounts page of my personal account
     And I should receive a successful message
 
